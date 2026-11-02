@@ -96,7 +96,7 @@ font-size: 0.85rem;
     <p class="subtitle">Ingénieur Backend — Systèmes
 Financiers · Bordeaux, France</p>
     <p class="meta"><a href="tel:+33765655473">+33 7 65 65 54
-73</a> · <a href="mailto:cv@matiasagelvis.com">cv@matiasagelvis.com</a></p>
+73</a> · <a href="mailto:matiasagelvis@gmail.com">matiasagelvis@gmail.com</a></p>
     <p class="meta"><a href="https://matiasagelvis.com">matiasagelvis.com</a> · <a href="https://github.com/MatiasAgelvis">GitHub</a> · <a href="https://www.linkedin.com/in/matias-agelvis/">LinkedIn</a></p>
   </header>
   <p class="download no-print"><a href="Matias-Agelvis-CV-Fintech.pdf" download>⬇
@@ -194,6 +194,37 @@ Télécharger le PDF</a></p>
     étiquetage automatique par NLI zero-shot et embeddings multilingues,
     site SvelteKit avec recherche plein texte.</p>
   </main>
-<script src="https://cdn.counter.dev/script.js" data-id="0de1bf3d-1d12-4011-bf4d-485bfe73d701" data-utcoffset="2"></script>
+<script data-id="0de1bf3d-1d12-4011-bf4d-485bfe73d701" data-utcoffset="2">(function () {
+    if (sessionStorage.getItem("doNotTrack") || localStorage.getItem("doNotTrack")) {
+        return;
+    }
+    var id = document.currentScript.getAttribute("data-id");
+    var utcoffset = document.currentScript.getAttribute("data-utcoffset");
+    var server = document.currentScript.getAttribute("data-server") || "https://t.counter.dev";
+
+    if (!sessionStorage.getItem("_swa") && !document.referrer.startsWith(location.protocol + "//" + location.host)) {
+        setTimeout(function () {
+            sessionStorage.setItem("_swa", "1");
+            fetch(
+                server +
+                    "/track?" +
+                    new URLSearchParams({
+                        referrer: document.referrer,
+                        screen: screen.width + "x" + screen.height,
+                        id: id,
+                        utcoffset: utcoffset,
+                    }),
+            );
+        }, 4500);
+    }
+    navigator.sendBeacon(
+        server + "/trackpage",
+        new URLSearchParams({
+            id: id,
+            page: window.location.pathname,
+        }),
+    );
+})();
+</script>
 </body>
 </html>

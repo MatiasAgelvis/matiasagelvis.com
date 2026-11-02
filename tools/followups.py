@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CSV = ROOT / "applications.csv"
+CSV = ROOT / "recherche" / "applications.csv"
 
 NUDGE = {"sent"}
 

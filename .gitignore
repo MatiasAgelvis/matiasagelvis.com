@@ -9,9 +9,4 @@ build/
 .DS_Store
 
 # Job-search working files — not for a public repo
-applications.csv
-plan.md
-impact.md
-profiles-fr.md
-profiles-en.md
-targets.md
+recherche/
