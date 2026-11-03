@@ -34,7 +34,7 @@ Software engineer and physicist specializing in Python backend development, API 
 
 # Education
 
-## Universidad de los Andes — B.Sc. Physics (cum laude)
+## Universidad de los Andes — Licenciatura in Physics (5-year degree, cum laude)
 *Mérida, Venezuela — 2018*
 
 Background in mathematical modeling and computational methods; moved into software engineering through 70+ self-directed courses in algorithms, architecture, compilers, discrete optimization, and machine learning.

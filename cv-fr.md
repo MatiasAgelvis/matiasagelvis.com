@@ -52,7 +52,7 @@ Ingénieur backend spécialisé en systèmes financiers. Sur une plateforme banc
 
 # Formation
 
-## Universidad de los Andes — B.Sc. Physique (cum laude)
+## Universidad de los Andes — Licenciatura en Física (5 ans, cum laude)
 *Mérida, Venezuela — 2018*
 
 Formation en modélisation mathématique et méthodes computationnelles ; passage vers l'ingénierie logicielle via plus de 70 cours en autodidacte : algorithmique, architecture, compilateurs, optimisation discrète et machine learning.
