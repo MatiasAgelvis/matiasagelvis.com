@@ -4,8 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="$description$" />
+  <link rel="canonical" href="$canonical$" />
 $if(noindex)$  <meta name="robots" content="noindex, nofollow" />
 $endif$  <title>$name$ — $title$</title>
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="$name$" />
+  <meta property="og:title" content="$name$ — $title$" />
+  <meta property="og:description" content="$description$" />
+  <meta property="og:url" content="$canonical$" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "$name$",
+    "jobTitle": "$title$",
+    "url": "$canonical$",
+    "email": "mailto:$email$",
+    "address": "$location$",
+    "sameAs": ["https://$github$", "$linkedin$"]
+  }
+  </script>
 $for(css)$  <link rel="stylesheet" href="$css$" />
 $endfor$  <style>
     /* landing-page-only overrides on top of web.css */
@@ -27,6 +46,13 @@ $endfor$  <style>
     .card span { font-size: 0.9rem; color: #57606a; }
     footer { text-align: center; color: #57606a; font-size: 0.9rem; margin-top: 3rem; }
     footer a { color: #0969da; }
+    #contact p { margin: 0.3rem 0 0.8rem; }
+    #contact button {
+      font: inherit; color: #0969da; background: none; cursor: pointer;
+      border: 1px solid #d0d7de; border-radius: 10px; padding: 0.7rem 1.1rem;
+    }
+    #contact button:hover { border-color: #0969da; box-shadow: 0 2px 8px rgb(9 105 218 / 0.12); }
+    #contact-form { margin-top: 1rem; }
   </style>
 </head>
 <body>
@@ -89,7 +115,11 @@ $endif$    </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <iframe data-tally-src="https://tally.so/embed/A76LDN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="337" frameborder="0" marginheight="0" marginwidth="0" title="Contact"></iframe>
+$if(fr-active)$      <p>Une question, une mission&nbsp;? Le formulaire s'affiche ici.</p>
+      <p><button type="button" id="contact-open">Afficher le formulaire</button></p>
+$else$      <p>A question, a role, or a project? The form opens right here.</p>
+      <p><button type="button" id="contact-open">Show the contact form</button></p>
+$endif$      <div id="contact-form"></div>
     </section>
 
     <footer>
@@ -97,7 +127,31 @@ $endif$    </section>
       <a href="$linkedin$">LinkedIn</a>
     </footer>
   </main>
-  <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+  <script>
+    // The Tally embed is loaded on demand, not on page load: it keeps a third
+    // party out of the critical path and out of what crawlers read as page copy.
+    document.getElementById("contact-open").addEventListener("click", function () {
+      var frame = document.createElement("iframe");
+      frame.dataset.tallySrc = "https://tally.so/embed/A76LDN?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1";
+      frame.loading = "lazy";
+      frame.width = "100%";
+      frame.height = "337";
+      frame.frameBorder = "0";
+      frame.title = "Contact";
+      document.getElementById("contact-form").appendChild(frame);
+      this.hidden = true;
+
+      var script = document.createElement("script");
+      script.src = "https://tally.so/widgets/embed.js";
+      script.onload = function () {
+        if (window.Tally) Tally.loadEmbeds();
+      };
+      script.onerror = function () {
+        frame.src = frame.dataset.tallySrc;
+      };
+      document.body.appendChild(script);
+    });
+  </script>
   <script src="https://cdn.counter.dev/script.js" data-id="0de1bf3d-1d12-4011-bf4d-485bfe73d701" data-utcoffset="2"></script>
 </body>
 </html>
