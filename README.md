@@ -18,6 +18,7 @@ One question, one file. When two of them disagree, the one higher in this table 
 | What do I do if nothing lands? | `recherche/plan.md` | no |
 | Who am I targeting? | `recherche/targets.md` | no |
 | What do I say to whom? | `recherche/outreach.md` | no |
+| Who do I know, and where do they stand? | `recherche/contacts.md` | no |
 | What have I sent, and when do I follow up? | `recherche/applications.csv` | no |
 
 Everything under `recherche/` is gitignored: this repo is public, and rates, recruiter
