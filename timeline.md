@@ -13,7 +13,7 @@ changes, change it here first, then propagate.
 | 2025-02 → 2026-03 | Ingénieur backend Python | SNAPP' (client : établissement bancaire) | Contractor |
 | 2026-03 → présent | Fondateur, recherche opérationnelle | Margaux Systems | Own company |
 
-Education: **B.Sc. Physique (cum laude)**, Universidad de los Andes, 2018.
+Education: **Licenciatura en Física (5 ans, cum laude)**, Universidad de los Andes, 2018.
 
 ## How it is presented
 
