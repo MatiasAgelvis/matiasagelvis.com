@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="$lang$">
+<head>
+<meta charset="utf-8" />
+<title>$title$</title>
+</head>
+<body>
+<header class="doc-head">
+$if(title)$  <h1>$title$</h1>
+$endif$$if(subtitle)$  <p class="doc-subtitle">$subtitle$</p>
+$endif$$if(author)$  <p class="doc-byline">$author$$if(date)$ — $date$$endif$</p>
+$endif$</header>
+$body$
+</body>
+</html>

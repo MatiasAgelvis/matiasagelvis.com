@@ -1,0 +1,100 @@
+/* Print stylesheet for hand-written markdown documents (proposals, letters,
+   memos) rendered through tools/md2pdf.py. Different job from print.css,
+   which exists to enforce a one-page CV. */
+
+@page {
+  size: A4;
+  margin: 20mm 20mm 18mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-size: 8pt;
+    color: #8b949e;
+  }
+}
+
+html { font-size: 10.5pt; }
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #1f2328;
+  line-height: 1.5;
+  margin: 0;
+  hyphens: none;
+}
+
+/* Title block */
+
+.doc-head {
+  margin-bottom: 9mm;
+  padding-bottom: 4mm;
+  border-bottom: 1.5pt solid #1f2328;
+}
+
+.doc-head h1 {
+  font-size: 19pt;
+  line-height: 1.15;
+  margin: 0 0 1.5mm;
+  letter-spacing: 0.01em;
+}
+
+.doc-subtitle {
+  font-size: 11.5pt;
+  color: #57606a;
+  margin: 0 0 1.2mm;
+}
+
+.doc-byline {
+  font-size: 9pt;
+  color: #57606a;
+  margin: 0;
+}
+
+/* Sections */
+
+h2 {
+  font-size: 9.5pt;
+  letter-spacing: 0.09em;
+  color: #0b5cad;
+  margin: 7mm 0 2.5mm;
+  padding-bottom: 1mm;
+  border-bottom: 0.5pt solid #d0d7de;
+  break-after: avoid;
+}
+
+h2:first-of-type { margin-top: 0; }
+
+p {
+  margin: 0 0 2.6mm;
+  orphans: 2;
+  widows: 2;
+}
+
+/* Bullets. The markdown uses a literal em dash as the marker, so keep it. */
+
+ul {
+  list-style: none;
+  margin: 0 0 3mm;
+  padding-left: 0;
+}
+
+li {
+  padding-left: 5.5mm;
+  text-indent: -5.5mm;
+  margin-bottom: 1.8mm;
+  orphans: 2;
+  widows: 2;
+}
+
+ul > li::before {
+  content: "—";
+  margin-right: 2mm;
+  color: #0969da;
+}
+
+strong { font-weight: 600; }
+
+a { color: #0969da; text-decoration: none; }
+
+/* Keep a section's opening paragraph with its heading. */
+
+h2 + p, h2 + ul { break-before: avoid; }
