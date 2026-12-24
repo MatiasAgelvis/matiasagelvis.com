@@ -57,6 +57,8 @@ Background in mathematical modeling and computational methods; moved into softwa
 
 # Selected Projects
 
-[**Starisk**](https://starisk.matiasagelvis.com) — Course ratings recomputed from the most-upvoted reviews: dependency-free Python crawler and scorer, vote weighting by square root, calibrated against a human ranking (ρ = 0.70 vs 0.42). 426 courses, Astro site.
+[**Significado Total**](https://www.valmoreagelvis.com/) — Semiotics archive of 2,709 cards: extraction pipeline (ODT → DOCX → text, card-boundary and footnote detection), automatic tagging via zero-shot NLI and multilingual embeddings, static SvelteKit site with full-text search. <!-- v:ai -->
 
-[**Significado Total**](https://semioteca.vercel.app) — Semiotics archive of 2,709 cards: extraction pipeline (ODT → DOCX → text, card-boundary and footnote detection), automatic tagging via zero-shot NLI and multilingual embeddings, static SvelteKit site with full-text search.
+[**FIXwire**](https://matiasagelvis.github.io/Fixwire/) — FIX 4.4 session engine in Python, v1.0 on PyPI: sequence verification, real resend from a write-ahead outbox, and TCP/TLS/WebSocket transports behind one session API — 1,040 tests on Python 3.11–3.13, FIX 4.4 conformance mapped requirement-by-requirement. Apache-2.0. <!-- v:backend,fintech -->
+
+[**Starisk**](https://starisk.matiasagelvis.com) — Course ratings recomputed from the most-upvoted reviews: dependency-free Python crawler and scorer, vote weighting by square root, calibrated against a human ranking (ρ = 0.70 vs 0.42). 12,000+ courses and 2,000+ guided projects indexed, 8,600+ scored from 87,000+ reviews, Astro site.

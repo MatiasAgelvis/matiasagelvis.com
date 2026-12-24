@@ -75,6 +75,8 @@ Formation en modélisation mathématique et méthodes computationnelles ; passag
 
 # Projets Sélectionnés
 
-[**Starisk**](https://starisk.matiasagelvis.com) — Notes de cours recalculées à partir des avis les mieux votés : crawler et scoring Python sans dépendances, pondération par racine du nombre de votes, calibrée contre un classement humain (ρ = 0,70 contre 0,42). 426 cours, site Astro.
+[**FIXwire**](https://matiasagelvis.github.io/Fixwire/) — Moteur de session FIX 4.4 en Python, v1.0 sur PyPI : vérification des séquences, renvoi réel depuis un outbox persistant et transports TCP/TLS/WebSocket derrière une seule API de session — 1 040 tests sur Python 3.11–3.13, matrice de conformité FIX 4.4 exigence par exigence. Apache-2.0. <!-- v:backend,fintech -->
 
-[**Significado Total**](https://semioteca.vercel.app) — Archive sémiotique de 2 709 fiches : pipeline d'extraction (ODT → DOCX → texte, frontières de fiches, notes), étiquetage automatique par NLI zero-shot et embeddings multilingues, site SvelteKit avec recherche plein texte.
+[**Starisk**](https://starisk.matiasagelvis.com) — Notes de cours recalculées à partir des avis les mieux votés : crawler et scoring Python sans dépendances, pondération par racine du nombre de votes, calibrée contre un classement humain (ρ = 0,70 contre 0,42). 12 000+ cours et 2 000+ projets guidés indexés, 8 600+ notés à partir de 87 000+ avis, site Astro.
+
+[**Significado Total**](https://www.valmoreagelvis.com/) — Archive sémiotique de 2 709 fiches : pipeline d'extraction (ODT → DOCX → texte, frontières de fiches, notes), étiquetage automatique par NLI zero-shot et embeddings multilingues, site SvelteKit avec recherche plein texte. <!-- v:or -->
