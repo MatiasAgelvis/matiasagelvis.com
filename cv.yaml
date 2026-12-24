@@ -2,7 +2,7 @@
 # Per-variant overrides live in variants/*.yaml. Never duplicate these fields there.
 
 name: Matías Agelvis
-email: matiasagelvis@gmail.com
+email: matias@margauxsystems.com
 phone: "+33 7 65 65 54 73"
 phone-href: "+33765655473"
 location: Bordeaux, France
