@@ -12,6 +12,11 @@
 
 .PHONY: all list serve followups clean
 
+# WeasyPrint dlopens Homebrew's glib/pango; the uv-managed Python does not
+# search /opt/homebrew/lib on its own. Exported here so `make` — and the
+# pre-commit hook that calls it — works regardless of shell or mise activation.
+export DYLD_FALLBACK_LIBRARY_PATH ?= /opt/homebrew/lib
+
 DAYS ?=
 
 all:
