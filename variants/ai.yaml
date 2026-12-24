@@ -1,0 +1,21 @@
+# Targeted variant: AI / automation.
+# Not in the nav, not in the sitemap, noindex — a delivery vehicle, not an identity.
+
+slug: ai
+source: cv.md
+marker: ai
+lang: en
+
+title: AI & Automation Engineer
+description: Software engineer and physicist applying Python to documents and data — extraction pipelines, zero-shot NLI, multilingual embeddings.
+
+path: cv/ai
+pdf: Matias-Agelvis-CV-AI.pdf
+download-text: "⬇ Download PDF"
+
+back-url: ../index.html
+back-text: "← back to CV"
+en-href: ../index.html
+fr-href: ../../fr/cv/index.html
+
+noindex: true
