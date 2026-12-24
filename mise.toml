@@ -2,3 +2,8 @@
 # The one tool that must match is pandoc (template/metadata behavior).
 # Python + packages are managed by uv via pyproject.toml (requires-python).
 pandoc = "3"
+
+[env]
+# WeasyPrint dlopens Homebrew's glib/pango; the uv-managed interpreter does not
+# search /opt/homebrew/lib on its own.
+DYLD_FALLBACK_LIBRARY_PATH = "/opt/homebrew/lib"
