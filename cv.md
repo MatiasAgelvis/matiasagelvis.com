@@ -1,18 +1,34 @@
 # Summary
 
+<!-- v:backend,fintech -->
 Software engineer and physicist specializing in Python backend development, API design, data processing, and optimization. Combines production backend experience — FastAPI, MySQL, Docker, RabbitMQ — with a strong foundation in mathematical modeling and discrete optimization.
+<!-- /v -->
+
+<!-- v:ai -->
+Software engineer and physicist applying Python to documents and data: extraction pipelines, automatic tagging with zero-shot NLI and multilingual embeddings, and the automation that makes them reproducible. Takes systems end to end — parsing, inference, deployed front end.
+<!-- /v -->
 
 # Experience
 
-## Margaux Systems — Founder, Operations Research
+<!-- v:backend,fintech -->
+## Margaux Systems — Founder, Python Backend Engineering
+<!-- /v -->
+<!-- v:ai -->
+## Margaux Systems — Founder, AI & Automation Engineering
+<!-- /v -->
 *Mar 2026 – Present*
 
 - Independent R&D in operations research: scheduling and production-planning models in Python and MiniZinc, documented as published case studies; direct outbound prospecting to manufacturers.
 
+<!-- v:ai -->
+- Runs scheduled automations: Starisk's crawl and scoring refresh unattended.
+- Built a document generation pipeline that renders structured Markdown/YAML into styled web pages and print-ready PDFs, with automated link and output validation.
+<!-- /v -->
+
 ## SNAPP' — Python Backend Engineer (Contractor)
 *Feb 2025 – Mar 2026*
 
-- Took over a Spot FX price feed (FIX 4.2 over WebSocket, 56 currency pairs) where neither the inherited integration nor a vendor's rewrite attempt was salvageable, and rebuilt it against the protocol spec: codec, session lifecycle, reconnect-with-resubscription, price normalization. Single-threaded async, so message ordering stays deterministic; the feed recovers from a dropped connection on its own.
+- Took over a Spot FX price feed (FIX 4.2 over WebSocket, 56 currency pairs) where neither the inherited integration nor a vendor's rewrite attempt was salvageable, and rebuilt it against the protocol spec: codec, session lifecycle, reconnect-with-resubscription, price normalization. Single-threaded async, so message ordering stays deterministic; the feed recovers from a dropped connection on its own. <!-- v:backend,fintech -->
 - Consolidated the access control of a banking API into one dependency: session validity, permissions (JWT scopes and DB authorizations), root perimeter, individual identity, 2FA certification and read-only state — driven by the `action:domain:privilege` code each route declares. Adding a route becomes a declaration, not a special case. <!-- v:backend,fintech -->
 - Built 200+ REST endpoints (FastAPI, SQLAlchemy, Pydantic) and the RabbitMQ/RPC services to external banking systems, across three MySQL databases with Alembic migrations and a pytest suite.
 - Co-built the request-processing engine: typed workflows, audit trail, documents, and internal messaging.
@@ -46,6 +62,8 @@ Background in mathematical modeling and computational methods; moved into softwa
 **Programming languages:** Python, SQL, JavaScript
 
 **Backend:** FastAPI, asynchronous Python, REST APIs, RabbitMQ, SQLAlchemy, Alembic
+
+**AI & automation:** document extraction, zero-shot NLI, multilingual embeddings, scheduled pipelines <!-- v:ai -->
 
 **Databases & infrastructure:** MySQL, Docker, Git, Linux
 
