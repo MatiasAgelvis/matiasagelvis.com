@@ -5,8 +5,8 @@ source: cv.md
 marker: backend
 lang: en
 
-title: Software Engineer
-description: Software engineer and physicist specializing in Python backend development, API design, data processing, and optimization.
+title: Backend Engineer
+description: "Backend engineer Python/FastAPI with production fintech experience — FIX 4.2 market data, banking API access control, 200+ REST endpoints."
 
 path: cv
 pdf: Matias-Agelvis-CV-EN.pdf

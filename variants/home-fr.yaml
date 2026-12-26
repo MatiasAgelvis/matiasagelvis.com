@@ -4,8 +4,8 @@ template: templates/home.html
 marker: default
 lang: fr
 
-title: Ingénieur Logiciel
-description: Ingénieur backend et physicien à Bordeaux. Services Python, conception d'API et la modélisation qui va avec.
+title: Ingénieur Backend
+description: Ingénieur backend à Bordeaux. Services Python, APIs et modélisation.
 canonical: https://matiasagelvis.com/fr/
 
 path: fr

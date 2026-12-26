@@ -13,8 +13,8 @@ Personal site and CV: https://matiasagelvis.com/
 
 ## CV
 
-- [Matías Agelvis — Software Engineer (English)](https://matiasagelvis.com/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/cv/Matias-Agelvis-CV-EN.pdf) · [Markdown](https://matiasagelvis.com/cv/index.md).
-- [Matías Agelvis — Ingénieur Logiciel (Français)](https://matiasagelvis.com/fr/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/fr/cv/Matias-Agelvis-CV.pdf) · [Markdown](https://matiasagelvis.com/fr/cv/index.md).
+- [Matías Agelvis — Backend Engineer (English)](https://matiasagelvis.com/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/cv/Matias-Agelvis-CV-EN.pdf) · [Markdown](https://matiasagelvis.com/cv/index.md).
+- [Matías Agelvis — Ingénieur Backend (Français)](https://matiasagelvis.com/fr/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/fr/cv/Matias-Agelvis-CV.pdf) · [Markdown](https://matiasagelvis.com/fr/cv/index.md).
 
 ## Projects
 

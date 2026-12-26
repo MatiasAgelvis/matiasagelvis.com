@@ -1,6 +1,6 @@
 # Matías Agelvis — AI & Automation Engineer
 
-> Software engineer and physicist applying Python to documents and data — extraction pipelines, zero-shot NLI, multilingual embeddings.
+> Software engineer applying Python to documents and data — extraction pipelines, zero-shot NLI, multilingual embeddings.
 
 Bordeaux, France · matias@margauxsystems.com · +33 7 65 65 54 73 · https://matiasagelvis.com
 
@@ -14,14 +14,14 @@ _Targeted variant — noindex, not listed on the site._
 # Summary
 
 
-Software engineer and physicist applying Python to documents and data: extraction pipelines, automatic tagging with zero-shot NLI and multilingual embeddings, and the automation that makes them reproducible. Takes systems end to end — parsing, inference, deployed front end.
+I build Python pipelines that turn documents into structured, searchable data — extraction, zero-shot NLI tagging and multilingual embeddings — and ship them end to end: parsing, inference, web front end.
 
 # Experience
 
 ## Margaux Systems — Founder, AI & Automation Engineering
 *Mar 2026 – Present*
 
-- Independent R&D in operations research: scheduling and production-planning models in Python and MiniZinc, documented as published case studies; direct outbound prospecting to manufacturers.
+- Built and published scheduling and production-planning models in Python and MiniZinc; run direct outbound prospecting to manufacturers.
 
 - Runs scheduled automations: Starisk's crawl and scoring refresh unattended.
 - Built a document generation pipeline that renders structured Markdown/YAML into styled web pages and print-ready PDFs, with automated link and output validation.
@@ -35,24 +35,24 @@ Software engineer and physicist applying Python to documents and data: extractio
 ## SIAL — Laboratory Technician
 *Mar 2024 – Mar 2025*
 
-- Laboratory testing, sample preparation, and experimental data management.
+- Ran laboratory testing, sample preparation and experimental data management.
 
 ## Independent Developer
 *Jul 2019 – Mar 2024*
 
-- Web applications then software tools, self-directed; several are listed under Selected Projects.
+- Shipped web applications and software tools end to end; several are listed under Selected Projects.
 
 ## RENYT Tech — Frontend Developer
 *Mar 2022 – Oct 2022*
 
-- Web application features with React, Next.js, TypeScript, and Chakra UI.
+- Shipped responsive web application features with React, Next.js, TypeScript and Chakra UI.
 
 # Education
 
-## Universidad de los Andes — Licenciatura in Physics (5-year degree, cum laude)
+## Universidad de los Andes — Licenciatura in Physics (5-year degree, Bac+5, cum laude)
 *Mérida, Venezuela — 2018*
 
-Background in mathematical modeling and computational methods; moved into software engineering through 70+ self-directed courses in algorithms, architecture, compilers, discrete optimization, and machine learning.
+Mathematical modeling, computational methods and discrete optimization — applied to backend systems, data pipelines and scheduling models.
 
 **Research Assistant — Nonlinear Dynamics Group** (2017–2018): data analysis, literature reviews, and publications.
 

@@ -15,19 +15,19 @@ _Targeted variant — noindex, not listed on the site._
 
 
 
-Ingénieur backend spécialisé en systèmes financiers. Sur une plateforme bancaire, j'ai reconstruit une intégration FIX 4.2 en production (56 paires de devises) et unifié le contrôle d'accès — sessions, permissions, 2FA.
+Ingénieur backend en production fintech : j'ai reconstruit un flux FIX 4.2 (56 paires de devises), unifié le contrôle d'accès (sessions, permissions, 2FA) et livré 200+ endpoints REST.
 
 # Expérience
 
 ## Margaux Systems — Fondateur, Ingénierie backend Python
 *Mar 2026 – Présent*
 
-- R&D indépendante en recherche opérationnelle : modélisation d'ordonnancement et de planification de production en Python et MiniZinc, documentée par des études de cas publiées ; prospection directe auprès d'industriels.
+- Conçois et publie des modèles d'ordonnancement et de planification de production en Python et MiniZinc ; prospection directe auprès d'industriels.
 
 ## SNAPP' — Ingénieur Backend Python (Contractuel)
 *Fév. 2025 – Mar. 2026*
 
-- Repris un flux de change au comptant (FIX 4.2 sur WebSocket, 56 paires) dont ni l'intégration existante ni la réécriture d'un prestataire n'étaient exploitables, et reconstruit à partir de la spécification : codec, cycle de vie des sessions, reconnexion avec réabonnement, normalisation des prix. Architecture asynchrone mono-thread, pour que l'ordre des messages reste déterministe ; le flux se rétablit seul après une coupure.
+- Repris un flux de change au comptant (FIX 4.2, 56 paires) dont ni l'intégration existante ni la réécriture d'un prestataire n'étaient exploitables ; reconstruit à la spécification : codec, sessions, reconnexion avec réabonnement, normalisation des prix. Asynchrone mono-thread, ordre déterministe ; reconnexion autonome.
 - Fusionné le contrôle d'accès d'une API bancaire en une dépendance unique : validation de session, permissions (scopes JWT et autorisations en base), périmètre de comptes, identité, 2FA et sessions en lecture seule — à partir du code « domaine:action:privilège » déclaré par chaque route. Ajouter une route devient une déclaration, pas un cas particulier.
 - Développé plus de 200 endpoints REST (FastAPI, SQLAlchemy, Pydantic) et les services RabbitMQ/RPC vers les systèmes bancaires, sur trois bases MySQL avec migrations Alembic et suite de tests pytest.
 - Implémenté les endpoints et le transport des données de positions et transactions titres (Swissquote, Moventum) et des taux BCE : ORM, migrations, REST et RabbitMQ vers la plateforme de l'établissement.
@@ -39,20 +39,20 @@ Ingénieur backend spécialisé en systèmes financiers. Sur une plateforme banc
 ## Développeur Indépendant
 *Juil. 2019 – Mar. 2024*
 
-- Applications web puis outils logiciels, en autodidacte ; plusieurs figurent dans les projets sélectionnés.
+- Conçu et livré des applications web puis des outils logiciels de bout en bout ; plusieurs figurent dans les projets sélectionnés.
 
 ## RENYT Tech — Développeur Frontend
 *Mar 2022 – Oct 2022*
 
-- Applications web en React, Next.js et TypeScript.
+- Développé des fonctionnalités d'applications web en React, Next.js et TypeScript.
 
 
 # Formation
 
-## Universidad de los Andes — Licenciatura en Física (5 ans, cum laude)
+## Universidad de los Andes — Licenciatura en Física (5 ans, Bac+5, cum laude)
 *Mérida, Venezuela — 2018*
 
-Formation en modélisation mathématique et méthodes computationnelles ; passage vers l'ingénierie logicielle via plus de 70 cours en autodidacte : algorithmique, architecture, compilateurs, optimisation discrète et machine learning.
+Modélisation mathématique, méthodes numériques et optimisation discrète — appliquées au backend.
 
 **Assistant de recherche — Groupe Dynamique Non Linéaire** (2017–2018) : analyse de données et publications.
 

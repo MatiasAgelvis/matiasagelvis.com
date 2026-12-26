@@ -1,6 +1,6 @@
-# Matías Agelvis — Software Engineer
+# Matías Agelvis — Backend Engineer
 
-> Software engineer and physicist specializing in Python backend development, API design, data processing, and optimization.
+> Backend engineer Python/FastAPI with production fintech experience — FIX 4.2 market data, banking API access control, 200+ REST endpoints.
 
 Bordeaux, France · matias@margauxsystems.com · +33 7 65 65 54 73 · https://matiasagelvis.com
 
@@ -11,7 +11,7 @@ PDF: https://matiasagelvis.com/cv/Matias-Agelvis-CV-EN.pdf
 
 # Summary
 
-Software engineer and physicist specializing in Python backend development, API design, data processing, and optimization. Combines production backend experience — FastAPI, MySQL, Docker, RabbitMQ — with a strong foundation in mathematical modeling and discrete optimization.
+Backend engineer — Python, FastAPI, MySQL, RabbitMQ, Docker — with production fintech experience: rebuilt a FIX 4.2 price feed end to end and consolidated a banking API's access control. Physics-trained in modeling and discrete optimization.
 
 
 # Experience
@@ -19,7 +19,7 @@ Software engineer and physicist specializing in Python backend development, API 
 ## Margaux Systems — Founder, Python Backend Engineering
 *Mar 2026 – Present*
 
-- Independent R&D in operations research: scheduling and production-planning models in Python and MiniZinc, documented as published case studies; direct outbound prospecting to manufacturers.
+- Built and published scheduling and production-planning models in Python and MiniZinc; run direct outbound prospecting to manufacturers.
 
 
 ## SNAPP' — Python Backend Engineer (Contractor)
@@ -33,24 +33,24 @@ Software engineer and physicist specializing in Python backend development, API 
 ## SIAL — Laboratory Technician
 *Mar 2024 – Mar 2025*
 
-- Laboratory testing, sample preparation, and experimental data management.
+- Ran laboratory testing, sample preparation and experimental data management.
 
 ## Independent Developer
 *Jul 2019 – Mar 2024*
 
-- Web applications then software tools, self-directed; several are listed under Selected Projects.
+- Shipped web applications and software tools end to end; several are listed under Selected Projects.
 
 ## RENYT Tech — Frontend Developer
 *Mar 2022 – Oct 2022*
 
-- Web application features with React, Next.js, TypeScript, and Chakra UI.
+- Shipped responsive web application features with React, Next.js, TypeScript and Chakra UI.
 
 # Education
 
-## Universidad de los Andes — Licenciatura in Physics (5-year degree, cum laude)
+## Universidad de los Andes — Licenciatura in Physics (5-year degree, Bac+5, cum laude)
 *Mérida, Venezuela — 2018*
 
-Background in mathematical modeling and computational methods; moved into software engineering through 70+ self-directed courses in algorithms, architecture, compilers, discrete optimization, and machine learning.
+Mathematical modeling, computational methods and discrete optimization — applied to backend systems, data pipelines and scheduling models.
 
 **Research Assistant — Nonlinear Dynamics Group** (2017–2018): data analysis, literature reviews, and publications.
 

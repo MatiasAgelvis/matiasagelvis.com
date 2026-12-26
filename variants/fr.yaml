@@ -5,8 +5,8 @@ source: cv-fr.md
 marker: backend
 lang: fr
 
-title: Ingénieur Logiciel
-description: Ingénieur logiciel et physicien spécialisé en développement backend Python, systèmes distribués et optimisation.
+title: Ingénieur Backend
+description: "Ingénieur backend Python/FastAPI, expérience en production fintech — flux FIX 4.2, contrôle d'accès d'API bancaire, 200+ endpoints REST."
 
 path: fr/cv
 pdf: Matias-Agelvis-CV.pdf

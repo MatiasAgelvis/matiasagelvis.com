@@ -4,8 +4,8 @@ template: templates/home.html
 marker: default
 lang: en
 
-title: Software Engineer
-description: Backend engineer and physicist in Bordeaux. Python services, API design, and the modelling behind them.
+title: Backend Engineer
+description: Backend engineer in Bordeaux. Python services, APIs, and the modelling behind them.
 canonical: https://matiasagelvis.com/
 
 path: .
