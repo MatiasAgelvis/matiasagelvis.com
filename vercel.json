@@ -1,12 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "outputDirectory": "site",
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "www.matiasagelvis.com" }],
-      "destination": "https://matiasagelvis.com/:path*",
-      "permanent": true
-    }
-  ]
+  "outputDirectory": "site"
 }
