@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# LLM/agent index: https://matiasagelvis.com/llms.txt
 Sitemap: https://matiasagelvis.com/sitemap.xml

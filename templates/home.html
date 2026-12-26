@@ -4,7 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="$description$" />
-  <link rel="canonical" href="$canonical$" />
 $if(noindex)$  <meta name="robots" content="noindex, nofollow" />
 $endif$  <title>$name$ — $title$</title>
   <meta property="og:type" content="profile" />
@@ -21,6 +20,7 @@ $endif$  <title>$name$ — $title$</title>
     "jobTitle": "$title$",
     "url": "$canonical$",
     "email": "mailto:$email$",
+    "telephone": "$phone$",
     "address": "$location$",
     "sameAs": ["https://$github$", "$linkedin$"]
   }
@@ -70,8 +70,8 @@ $endfor$  <style>
       <p class="meta"><a href="mailto:$email$">$email$</a> · <a href="tel:$phone-href$">$phone$</a></p>
       <p class="meta">
         <a href="https://$website$">$website$</a> ·
-        <a href="https://$github$">GitHub</a> ·
-        <a href="$linkedin$">LinkedIn</a>
+        <a href="https://$github$" rel="me">GitHub</a> ·
+        <a href="$linkedin$" rel="me">LinkedIn</a>
       </p>
       <div class="tagline">$body$</div>
     </header>
@@ -123,8 +123,8 @@ $endif$      <div id="contact-form"></div>
     </section>
 
     <footer>
-      <a href="https://$github$">GitHub</a> ·
-      <a href="$linkedin$">LinkedIn</a>
+      <a href="https://$github$" rel="me">GitHub</a> ·
+      <a href="$linkedin$" rel="me">LinkedIn</a>
     </footer>
   </main>
   <script>

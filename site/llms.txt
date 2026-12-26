@@ -1,0 +1,28 @@
+# Matías Agelvis
+
+> Software engineer and physicist in Bordeaux, France — Python backend, data pipelines, applied NLP and automation.
+
+Personal site and CV: https://matiasagelvis.com/
+
+## Contact
+
+- Email: matias@margauxsystems.com
+- Phone: +33 7 65 65 54 73
+- GitHub: https://github.com/MatiasAgelvis
+- LinkedIn: https://www.linkedin.com/in/matias-agelvis/
+
+## CV
+
+- [Matías Agelvis — Software Engineer (English)](https://matiasagelvis.com/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/cv/Matias-Agelvis-CV-EN.pdf) · [Markdown](https://matiasagelvis.com/cv/index.md).
+- [Matías Agelvis — Ingénieur Logiciel (Français)](https://matiasagelvis.com/fr/cv/): experience, education, skills and selected projects · [PDF](https://matiasagelvis.com/fr/cv/Matias-Agelvis-CV.pdf) · [Markdown](https://matiasagelvis.com/fr/cv/index.md).
+
+## Projects
+
+- [FIXwire](https://matiasagelvis.github.io/Fixwire/) — FIX 4.4 session engine in Python, v1.0 on PyPI (Apache-2.0); docs with quickstart and API reference.
+- [Starisk](https://starisk.matiasagelvis.com/) — course ratings recomputed from the most-upvoted written reviews with a Python crawler and scorer; dataset at https://starisk.matiasagelvis.com/data.
+- [Significado Total](https://www.valmoreagelvis.com/) — semiotics archive of 2,709 cards; extraction pipeline, automatic tagging with zero-shot NLI and multilingual embeddings, full-text search.
+
+## Optional
+
+- [llms-full.txt](https://matiasagelvis.com/llms-full.txt): full text of both CVs in Markdown
+- [sitemap.xml](https://matiasagelvis.com/sitemap.xml): canonical pages

@@ -89,6 +89,25 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=ROOT, check=True)
 
 
+def write_markdown_twin(body: str, meta: dict, dest: Path) -> None:
+    """Plain-Markdown twin of a CV page, for LLM and agent ingestion."""
+    lines = [
+        f"# {meta['name']} — {meta['title']}",
+        "",
+        f"> {meta['description']}",
+        "",
+        f"{meta['location']} · {meta['email']} · {meta['phone']} · https://{meta['website']}",
+        "",
+        f"Canonical: {meta['canonical']}",
+    ]
+    if meta.get("pdf"):
+        lines.append(f"PDF: {meta['canonical']}{meta['pdf']}")
+    if meta.get("noindex"):
+        lines += ["", "_Targeted variant — noindex, not listed on the site._"]
+    lines += ["", "---", "", body.rstrip()]
+    dest.write_text("\n".join(lines) + "\n")
+
+
 def build(variant_path: Path) -> dict[str, str]:
     shared = yaml.safe_load((ROOT / "cv.yaml").read_text())
     meta = {**shared, **yaml.safe_load(variant_path.read_text())}
@@ -100,6 +119,11 @@ def build(variant_path: Path) -> dict[str, str]:
     # Keep `pdf` in the metadata: templates/cv.html links it as $pdf$.
     pdf_name = meta.get("pdf")
     meta[f"{meta['lang']}-active"] = True
+
+    path = meta["path"]
+    if not meta.get("canonical"):
+        base = meta["url"].rstrip("/")
+        meta["canonical"] = base + "/" if path == "." else f"{base}/{path.strip('/')}/"
 
     BUILD.mkdir(exist_ok=True)
     markdown = BUILD / f"{slug}.md"
@@ -119,9 +143,21 @@ def build(variant_path: Path) -> dict[str, str]:
         "--template", template,
         "--css", "styles/web.css",
         "--embed-resources",
+        "--wrap=none",
         "--metadata-file", str(meta_file),
         "-o", str(out_dir / "index.html"),
     ])
+
+    page = out_dir / "index.html"
+    # `--embed-resources` inlines remote <link> targets — including a canonical
+    # URL — as data: URIs, so the canonical link is injected after pandoc runs.
+    text = page.read_text()
+    if 'rel="canonical"' not in text:
+        link = f'  <link rel="canonical" href="{html.escape(meta["canonical"], quote=True)}" />\n'
+        page.write_text(text.replace("</head>", link + "</head>", 1))
+
+    if template.endswith("cv.html"):
+        write_markdown_twin(markdown.read_text(), meta, out_dir / "index.md")
 
     if pdf_name:
         print_html = BUILD / f"{slug}-print.html"
@@ -130,6 +166,7 @@ def build(variant_path: Path) -> dict[str, str]:
             "--template", template,
             "--css", "styles/print.css",
             "--embed-resources",
+            "--wrap=none",
             "--metadata-file", str(meta_file),
             "-o", str(print_html),
         ])
@@ -139,17 +176,19 @@ def build(variant_path: Path) -> dict[str, str]:
         run([sys.executable, "build_pdf.py", str(print_html), str(pdf)])
         shutil.copy(pdf, out_dir / pdf_name)
 
-    path = meta["path"]
     page_url = "/" if path == "." else f"/{path}/"
 
     return {
         "slug": slug,
         "lang": meta["lang"],
+        "title": meta["title"],
         "marker": marker,
         "source": source_name or "—",
         "template": template,
         "page": str((out_dir / "index.html").relative_to(ROOT)),
         "url": page_url,
+        "canonical": meta["canonical"],
+        "md_url": f"{page_url}index.md" if template.endswith("cv.html") else None,
         "pdf": f"pdf/{pdf_name}" if pdf_name else "—",
         "pdf_url": f"{page_url}{pdf_name}" if pdf_name else None,
         "indexable": not meta.get("noindex", False),
@@ -160,6 +199,8 @@ STATIC_ROUTES = [
     ("/robots.txt", "crawler rules, points at the sitemap"),
     ("/sitemap.xml", "canonical pages only — variants are excluded on purpose"),
     ("/web.css", "shared stylesheet, copied from styles/web.css"),
+    ("/llms.txt", "LLM/agent index — canonical pages, projects and contact"),
+    ("/llms-full.txt", "full Markdown text of the canonical CVs"),
     ("/routes/", "this page — noindex, not linked from anywhere"),
 ]
 
@@ -179,6 +220,10 @@ def write_index(rows: list[dict]) -> None:
             pdf_cell = f'<a href="{rel(row["pdf_url"])}">{html.escape(name)}</a>'
         else:
             pdf_cell = '<span class="muted">—</span>'
+        if row["md_url"]:
+            md_cell = f'<a href="{rel(row["md_url"])}">index.md</a>'
+        else:
+            md_cell = '<span class="muted">—</span>'
         flag = "indexable" if row["indexable"] else '<span class="no">noindex</span>'
         body.append(
             "      <tr>"
@@ -188,6 +233,7 @@ def write_index(rows: list[dict]) -> None:
             f'<td><code>{html.escape(row["source"])}</code></td>'
             f'<td><a href="{rel(row["url"])}">{html.escape(row["url"])}</a></td>'
             f"<td>{pdf_cell}</td>"
+            f"<td>{md_cell}</td>"
             f"<td>{flag}</td>"
             "</tr>"
         )
@@ -238,7 +284,7 @@ def write_index(rows: list[dict]) -> None:
   <h2>Generated pages</h2>
   <table>
     <thead>
-      <tr><th>slug</th><th>lang</th><th>marker</th><th>source</th><th>url</th><th>pdf</th><th>crawl</th></tr>
+      <tr><th>slug</th><th>lang</th><th>marker</th><th>source</th><th>url</th><th>pdf</th><th>md</th><th>crawl</th></tr>
     </thead>
     <tbody>
 {chr(10).join(body)}
@@ -267,6 +313,59 @@ def write_index(rows: list[dict]) -> None:
     (out / "index.html").write_text(page)
 
 
+def write_llms(rows: list[dict]) -> None:
+    """Write /llms.txt and /llms-full.txt — the LLM/agent-facing entry points."""
+    shared = yaml.safe_load((ROOT / "cv.yaml").read_text())
+    base = shared["url"].rstrip("/")
+    canonical_cvs = [r for r in rows if r["indexable"] and r["md_url"]]
+
+    cv_lines = []
+    for row in canonical_cvs:
+        lang = "Français" if row["lang"] == "fr" else "English"
+        extras = f" · [PDF]({base}{row['pdf_url']})" if row["pdf_url"] else ""
+        extras += f" · [Markdown]({base}{row['md_url']})"
+        cv_lines.append(
+            f"- [{shared['name']} — {row['title']} ({lang})]({base}{row['url']}): "
+            f"experience, education, skills and selected projects{extras}."
+        )
+
+    llms = f"""# {shared['name']}
+
+> Software engineer and physicist in {shared['location']} — Python backend, data pipelines, applied NLP and automation.
+
+Personal site and CV: {base}/
+
+## Contact
+
+- Email: {shared['email']}
+- Phone: {shared['phone']}
+- GitHub: https://{shared['github']}
+- LinkedIn: {shared['linkedin']}
+
+## CV
+
+{chr(10).join(cv_lines)}
+
+## Projects
+
+- [FIXwire](https://matiasagelvis.github.io/Fixwire/) — FIX 4.4 session engine in Python, v1.0 on PyPI (Apache-2.0); docs with quickstart and API reference.
+- [Starisk](https://starisk.matiasagelvis.com/) — course ratings recomputed from the most-upvoted written reviews with a Python crawler and scorer; dataset at https://starisk.matiasagelvis.com/data.
+- [Significado Total](https://www.valmoreagelvis.com/) — semiotics archive of 2,709 cards; extraction pipeline, automatic tagging with zero-shot NLI and multilingual embeddings, full-text search.
+
+## Optional
+
+- [llms-full.txt]({base}/llms-full.txt): full text of both CVs in Markdown
+- [sitemap.xml]({base}/sitemap.xml): canonical pages
+"""
+    (SITE / "llms.txt").write_text(llms)
+
+    full = [
+        (SITE / row["md_url"].lstrip("/")).read_text().rstrip()
+        for row in canonical_cvs
+    ]
+    (SITE / "llms-full.txt").write_text("\n\n---\n\n".join(full) + "\n")
+
+
 def main() -> None:
     variants = sorted((ROOT / "variants").glob("*.yaml"))
     if not variants:
@@ -287,6 +386,8 @@ def main() -> None:
 
     write_index(built)
     print("  routes   site/routes/index.html")
+    write_llms(built)
+    print("  llms     site/llms.txt · site/llms-full.txt")
 
 
 if __name__ == "__main__":
