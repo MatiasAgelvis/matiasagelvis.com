@@ -1,7 +1,7 @@
 # Résumé
 
 <!-- v:backend -->
-Ingénieur backend — Python, FastAPI, MySQL, RabbitMQ, Docker — avec une expérience en production dans la fintech : j'ai reconstruit un flux FIX 4.2 de bout en bout et unifié le contrôle d'accès d'une API bancaire. Formation en physique : modélisation et optimisation discrète.
+Ingénieur backend (Python, FastAPI, MySQL, RabbitMQ, Docker) en production fintech : flux FIX 4.2 reconstruit de bout en bout, contrôle d'accès d'API bancaire unifié. Physicien : modélisation et optimisation discrète.
 <!-- /v -->
 
 <!-- v:or -->
@@ -9,7 +9,7 @@ Je conçois et mets en production des modèles d'ordonnancement et de planificat
 <!-- /v -->
 
 <!-- v:fintech -->
-Ingénieur backend de systèmes financiers : sur une plateforme bancaire, j'ai reconstruit une intégration FIX 4.2 en production (56 paires de devises), unifié le contrôle d'accès (sessions, permissions, 2FA) et livré plus de 200 endpoints REST.
+Ingénieur backend en production fintech : j'ai reconstruit un flux FIX 4.2 (56 paires de devises), unifié le contrôle d'accès (sessions, permissions, 2FA) et livré 200+ endpoints REST.
 <!-- /v -->
 
 # Expérience
@@ -22,7 +22,7 @@ Ingénieur backend de systèmes financiers : sur une plateforme bancaire, j'ai r
 ## SNAPP' — Ingénieur Backend Python (Contractuel)
 *Fév. 2025 – Mar. 2026*
 
-- Repris un flux de change au comptant (FIX 4.2 sur WebSocket, 56 paires) dont ni l'intégration existante ni la réécriture d'un prestataire n'étaient exploitables, et reconstruit à partir de la spécification : codec, cycle de vie des sessions, reconnexion avec réabonnement, normalisation des prix. Architecture asynchrone mono-thread, pour que l'ordre des messages reste déterministe ; le flux se rétablit seul après une coupure.
+- Repris un flux de change au comptant (FIX 4.2, 56 paires) dont ni l'intégration existante ni la réécriture d'un prestataire n'étaient exploitables ; reconstruit à la spécification : codec, sessions, reconnexion avec réabonnement, normalisation des prix. Asynchrone mono-thread, ordre déterministe ; reconnexion autonome.
 - Fusionné le contrôle d'accès d'une API bancaire en une dépendance unique : validation de session, permissions (scopes JWT et autorisations en base), périmètre de comptes, identité, 2FA et sessions en lecture seule — à partir du code « domaine:action:privilège » déclaré par chaque route. Ajouter une route devient une déclaration, pas un cas particulier. <!-- v:backend,fintech -->
 - Développé plus de 200 endpoints REST (FastAPI, SQLAlchemy, Pydantic) et les services RabbitMQ/RPC vers les systèmes bancaires, sur trois bases MySQL avec migrations Alembic et suite de tests pytest.
 - Implémenté les endpoints et le transport des données de positions et transactions titres (Swissquote, Moventum) et des taux BCE : ORM, migrations, REST et RabbitMQ vers la plateforme de l'établissement. <!-- v:fintech -->
@@ -55,7 +55,7 @@ Ingénieur backend de systèmes financiers : sur une plateforme bancaire, j'ai r
 ## Universidad de los Andes — Licenciatura en Física (5 ans, Bac+5, cum laude)
 *Mérida, Venezuela — 2018*
 
-Modélisation mathématique, méthodes numériques et optimisation discrète — appliquées aux systèmes backend, aux pipelines de données et aux modèles d'ordonnancement.
+Modélisation mathématique, méthodes numériques et optimisation discrète — appliquées au backend.
 
 **Assistant de recherche — Groupe Dynamique Non Linéaire** (2017–2018) : analyse de données et publications. <!-- v:backend,fintech -->
 

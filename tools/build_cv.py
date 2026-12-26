@@ -331,7 +331,7 @@ def write_llms(rows: list[dict]) -> None:
 
     llms = f"""# {shared['name']}
 
-> Software engineer and physicist in {shared['location']} — Python backend, data pipelines, applied NLP and automation.
+> Backend engineer in {shared['location']} — Python, FastAPI, data pipelines, applied NLP and automation.
 
 Personal site and CV: {base}/
 

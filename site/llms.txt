@@ -1,6 +1,6 @@
 # Matías Agelvis
 
-> Software engineer and physicist in Bordeaux, France — Python backend, data pipelines, applied NLP and automation.
+> Backend engineer in Bordeaux, France — Python, FastAPI, data pipelines, applied NLP and automation.
 
 Personal site and CV: https://matiasagelvis.com/
 
