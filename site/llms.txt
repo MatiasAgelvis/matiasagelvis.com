@@ -1,6 +1,6 @@
 # Matías Agelvis
 
-> Backend engineer in Bordeaux, France — Python, FastAPI, data pipelines, applied NLP and automation.
+> Backend engineer in Bordeaux, France — FIX 4.2/4.4 market data and banking APIs in Python, scheduling and production-planning models in MiniZinc, applied NLP.
 
 Personal site and CV: https://matiasagelvis.com/
 

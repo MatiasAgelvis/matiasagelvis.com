@@ -331,7 +331,7 @@ def write_llms(rows: list[dict]) -> None:
 
     llms = f"""# {shared['name']}
 
-> Backend engineer in {shared['location']} — Python, FastAPI, data pipelines, applied NLP and automation.
+> Backend engineer in {shared['location']} — FIX 4.2/4.4 market data and banking APIs in Python, scheduling and production-planning models in MiniZinc, applied NLP.
 
 Personal site and CV: {base}/
 
